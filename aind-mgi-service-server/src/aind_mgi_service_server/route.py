@@ -32,6 +32,7 @@ async def get_mgi_allele_data(allele_name: str) -> List[MgiSummaryRow]:
     response_description="Return HTTP Status Code 200 (OK)",
     status_code=status.HTTP_200_OK,
     response_model=HealthCheck,
+    operation_id="get_health",
 )
 def get_health() -> HealthCheck:
     """
@@ -46,6 +47,7 @@ def get_health() -> HealthCheck:
 @router.get(
     "/allele_info/{allele_name}",
     response_model=List[MgiSummaryRow],
+    operation_id="get_allele_info",
 )
 async def get_allele_info(
     allele_name: str = Path(
